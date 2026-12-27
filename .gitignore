@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+output/
+demo_output/
+*.duckdb
+*.csv
+*.zip
+.pseudonym_key
+.env
+docs/demo-script.md
