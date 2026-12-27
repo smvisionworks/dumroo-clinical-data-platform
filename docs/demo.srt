@@ -1,0 +1,104 @@
+1
+00:00:04,500 --> 00:00:13,450
+The hackathon asks one research question. The hard part is answering it without exposing any patient.
+
+2
+00:00:13,500 --> 00:00:19,450
+One command cleans the data, protects it and answers the question.
+
+3
+00:00:19,500 --> 00:00:26,516
+Every row is accounted for. Repeats are removed and logged with their line number.
+
+4
+00:00:26,566 --> 00:00:33,716
+The pipeline then searches its own output for original names and IDs. It found none.
+
+5
+00:00:33,766 --> 00:00:37,316
+The answer is 66 patients.
+
+6
+00:00:37,366 --> 00:00:43,983
+This second script reads the raw files and shares no code with the pipeline.
+
+7
+00:00:44,033 --> 00:00:47,583
+It also gets 66.
+
+8
+00:00:47,633 --> 00:00:53,316
+Each run writes a report with the answer and a full row count.
+
+9
+00:00:53,366 --> 00:01:01,183
+27,413 results had the wrong unit label. Globulin said g/L, but the numbers were already g/dL.
+
+10
+00:01:01,233 --> 00:01:09,450
+A simple conversion would have made correct values ten times too small. The label was fixed instead.
+
+11
+00:01:09,500 --> 00:01:16,583
+Names and ID numbers become made-up IDs. The same patient always gets the same one.
+
+12
+00:01:16,633 --> 00:01:24,783
+Dates move, but their order and gaps do not. Age is worked out first, so the 18+ check stays exact.
+
+13
+00:01:24,833 --> 00:01:30,250
+Details that could still point to one person are left out.
+
+14
+00:01:30,300 --> 00:01:37,983
+This adds bad rows to a sample of the data: wrong units, impossible dates, unknown patients.
+
+15
+00:01:38,033 --> 00:01:44,783
+An HbA1c of 76% is impossible, so it is rejected. The pipeline does not guess.
+
+16
+00:01:44,833 --> 00:01:50,450
+A valid result in another unit is converted, not thrown away.
+
+17
+00:01:50,500 --> 00:01:55,183
+A name and SSN typed into a result are removed.
+
+18
+00:01:55,233 --> 00:02:01,383
+Queries that single out one patient are refused. So is SQL injection.
+
+19
+00:02:01,433 --> 00:02:08,250
+The bad HbA1c rows used a patient who should not count. The answer is still 66.
+
+20
+00:02:08,300 --> 00:02:16,050
+Researchers send a question to the API. This one asks how many patients have type 2 diabetes.
+
+21
+00:02:16,100 --> 00:02:20,383
+They get a count, never a patient record.
+
+22
+00:02:20,433 --> 00:02:26,383
+This diagnosis is very rare, so a count could point to one person.
+
+23
+00:02:26,433 --> 00:02:33,850
+The API refuses. An unknown term gets the same reply, so the refusal gives nothing away.
+
+24
+00:02:33,900 --> 00:02:41,583
+48 automated tests cover the edge cases, such as an 18th birthday or a test on the same day.
+
+25
+00:02:41,633 --> 00:02:52,583
+A smaller system that works was the goal, so these limits are written down.
+
+26
+00:02:52,633 --> 00:02:59,916
+Built with Claude Code. The proposal lists what the AI got wrong and what was changed.
+

@@ -6,6 +6,9 @@ counts only. Built for the Dumroo Hackathon 2026, Problem 3.
 > **How many patients aged 18 or over when they started metformin, with type 2 diabetes, had at least one
 > HbA1c above 5.7% after their first metformin date?** The answer is **66**.
 
+**[Watch the 3-minute demo](https://smvisionworks.github.io/dumroo-clinical-data-platform/)** or read the
+[one-page proposal](docs/proposal.pdf).
+
 ## Setup
 
 You need Python 3.11 or later. Download and unzip the hackathon data anywhere on your computer.
